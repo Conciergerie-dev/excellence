@@ -26,7 +26,7 @@ La doctrine du collectif : une charte d'excellence, ses modèles opérationnels,
 
 ### Le plugin Kimi Code (`skills/`, `kimi.plugin.json`)
 
-Cinq skills qui enseignent la doctrine aux agents IA :
+Sept skills qui enseignent la doctrine aux agents IA :
 
 | Skill | Usage |
 |---|---|
@@ -35,6 +35,8 @@ Cinq skills qui enseignent la doctrine aux agents IA :
 | `coder-excellence` | Écriture de code : les onze règles du standard de code (vérification manuelle d'abord, commentaires qui gagnent leur place, gardes, sécurité, i18n, tests, CI) — avec `standard_code.md` comme référence normative |
 | `planner-excellence` | Phase de conception : vérifier avant de prescrire, réviser en cas de doute, découper, prévoir la vérification manuelle — et prescrire l'intention, jamais la prose |
 | `code-review-excellence` | Revue de code et qualité : procédures de review, checks pre-push, checklist de livraison — avec la nuance code interne (nos conventions) / externe (celles du client) |
+| `review-blind-spots` | Angles morts de revue : les huit questions du mainteneur qu'une chasse aux bugs laisse passer (contrat lu en texte, test qui ne peut pas échouer, travail en double, règle différente d'un endroit à l'autre…) |
+| `review-council-excellence` | Council de revue : un président indépendant donne l'avis senior et choisit les experts conditionnels (RGAA, ANSSI) ; `code-review`, `code-review-excellence` et `review-blind-spots` tournent toujours ; un agent neuf consolide. Déterministe sous Claude Code (Workflow), déroulé à la main ailleurs. Prérequis pour RGAA et ANSSI : les skills `rgaa` et `securite-developpement` de [etalab-ia/skills](https://github.com/etalab-ia/skills) |
 
 ## Installation du plugin
 

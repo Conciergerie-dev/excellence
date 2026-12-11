@@ -114,6 +114,8 @@ PR received
 
 ## Reviewer Subagents (with superpowers)
 
+For a multi-angle review by several independent reviewers (president, bug hunt, real conditions, blind spots, RGAA, ANSSI), use `review-council-excellence`.
+
 When the review is dispatched to a subagent, keep the **superpowers:requesting-code-review** process (SHAs, reviewer template, Critical/Important/Minor verdict) and add these standards to the reviewer prompt — the reviewer agent must apply them too:
 
 ```
