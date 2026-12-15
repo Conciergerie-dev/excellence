@@ -123,7 +123,7 @@ Trois jeux de notations décrivent les mêmes étapes. La **version hybride** es
 
 | Étape | Française | UML | Hybride (recommandée) |
 |---|---|---|---|
-| 1. Cadrage | Bête à cornes, diagramme pieuvre (APTE), CdCF | Cas d'utilisation essentiels, diagramme d'exigences (SysML) | Bête à cornes et pieuvre, cas d'utilisation essentiels |
+| 1. Cadrage | Bête à cornes, diagramme pieuvre (APTE), CdCF | Cas d'utilisation essentiels, diagramme d'exigences (SysML) | Cas d'utilisation essentiels, exigences en grandes lignes |
 | 2. Analyse de l'activité | Grille d'entretien, MOT de Merise, arbre de tâches | Grille d'entretien, activité en couloirs | Grille d'entretien, activité en couloirs |
 | 3. Domaine | MCD et MCT de Merise | Classes du domaine (sans méthodes) | Classes du domaine |
 | 4. Architecture de l'information | SNI de MACAO, niveau conceptuel | États-transitions (un état = un écran) | SNI de MACAO, niveau conceptuel |
