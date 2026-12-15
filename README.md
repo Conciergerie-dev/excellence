@@ -16,6 +16,7 @@ La doctrine du collectif : une charte d'excellence, ses modèles opérationnels,
 | `guide_accueil_charte.md` | Guide de conversation pour présenter la charte à quelqu'un qui rejoint le collectif |
 | `guide_animation_retour.md` | Aide-mémoire pour animer un retour d'expérience à trois |
 | `plan_formation_excellence.md` | Plan de formation vers l'excellence |
+| `methode_conception.md` | La méthode de conception « Ergonomie à la française » : huit étapes du cadrage à la mise en service, CdCF et spécifications techniques, notations (UML et MACAO), fondamentaux et lectures — matrices Excalidraw dans `methode/` |
 
 ### La méthode commerciale (documents racine)
 
