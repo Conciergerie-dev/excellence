@@ -13,7 +13,7 @@ Chaque projet descend du besoin vers l'interface, fait valider le fond avant la 
 
 Ce **plan de conception** reprend les signes du SNI de MACAO : la méthode s'y lit comme une navigation, et chaque étape ouvre sa planche. Source modifiable : [`methode/plan-de-conception.excalidraw`](methode/plan-de-conception.excalidraw).
 
-Pour présenter la méthode, il existe aussi une version illustrée, le [plan de métro](methode/plan-de-metro.png) ([source](methode/plan-de-metro.excalidraw)). La carte du domaine y porte encore le nom de « carte des concepts ».
+Pour présenter la méthode, il existe aussi une version illustrée, le [plan de métro](methode/plan-de-metro.png) ([source](methode/plan-de-metro.excalidraw)).
 
 ---
 
@@ -58,7 +58,7 @@ On peut aussi **entrer par le niveau que l'on a déjà**, comme le prévoit Came
 | **Assistance à maîtrise d'ouvrage (AMOA)** | Le collectif, avec un agent de conception s'il y en a un | Analyse la demande et l'activité, écrit le dossier, évalue les esquisses et la livraison |
 | **Maîtrise d'œuvre (MOE)** | Les développeurs, humains ou agents | Proposent les solutions, puis réalisent celle qui est retenue |
 
-Celui qui évalue les esquisses n'en est pas l'auteur. Un agent prépare et recommande ; un humain choisit, et rien ne part au client sans sa validation.
+Celui qui évalue une solution n'en est jamais l'auteur, même sans esquisses en concurrence. L'équipe qui réalisera donne son avis avant la validation, pas après. Un agent prépare et recommande ; un humain choisit, et rien ne part au client sans sa validation.
 
 ---
 
@@ -145,8 +145,9 @@ Les autres formes ne viennent que si elles servent :
 - Dessiner le **schéma navigationnel (SNI)** de MACAO avec ses six unités de dialogue : saisie, affichage d'un objet, affichage d'une collection, impression, message, menu
 - Grouper ce qui se consulte ou se manipule ensemble. Pour en décider : « peut-on encore agir sur ce qu'il y a derrière ? » Si non, c'est une autre unité
 - Tracer le chemin de l'utilisateur pour chaque SAC, et noter les droits d'accès
+- Demander à l'équipe si c'est faisable : ce qui existe déjà, ce qui coûte cher, ce qui est risqué
 
-**Livrable** : le SNI. **Validé par** : le client.
+**Livrable** : le SNI. **Avis de** : l'équipe, sur la faisabilité. **Validé par** : le client.
 
 ### 5. Maquettes et prototype
 
@@ -155,8 +156,9 @@ Les autres formes ne viennent que si elles servent :
 - Des croquis d'abord, puis des maquettes fidèles au design system
 - Concevoir pour un appareil de référence, puis noter seulement ce qui change sur les autres
 - Relier les écrans : chaque lien part de l'élément touché
+- Montrer le prototype au client en même temps qu'aux utilisateurs : il ne le découvre pas à la recette
 
-**Livrable** : un prototype cliquable. **Validé par** : les utilisateurs.
+**Livrable** : un prototype cliquable. **Avis de** : l'équipe, sur la faisabilité. **Validé par** : le client et les utilisateurs.
 
 ### 6. Évaluation
 
@@ -177,7 +179,7 @@ Une évaluation dit toujours **qui a joué la situation**, car toutes ne prouven
 
 Un nouveau parcours ne se décide pas sur la seule simulation agentique : au moins une personne concernée joue les SAC principales.
 
-**Livrable** : le rapport d'évaluation priorisé. **Validé par** : l'ergonome ou, à défaut, le responsable du projet.
+**Livrable** : le rapport d'évaluation priorisé. **Validé par** : un ergonome qui n'a pas conçu la solution. À défaut, une autre personne du projet ; si l'on est seul, un agent qui ne reçoit que le dossier et la solution, et le rapport le dit.
 
 ### 7. Réalisation et recette
 
