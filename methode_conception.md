@@ -1,7 +1,7 @@
 # ERGONOMIE À LA FRANÇAISE
 ## La méthode de conception du collectif — de la demande à la mise en service
 
-> Statut : version 2, en relecture. Une seule méthode et un seul jeu de notations : MACAO pour l'activité, la navigation et les écrans, UML pour la technique.
+> Statut : version 2, en relecture. Une seule méthode et un seul jeu de notations : MACAO pour l'activité, la navigation et les écrans, UML pour le domaine et la technique.
 
 ---
 
@@ -9,9 +9,11 @@
 
 Chaque projet descend du besoin vers l'interface, fait valider le fond avant la forme, puis remonte par l'évaluation. Les diagrammes servent à concevoir et à dialoguer avec le client : **ni le code ni les écrans ne sont générés à partir des modèles**. MACAO et Cameleon ont été pensés pour cette génération ; nous en gardons les niveaux et les schémas, pas l'automatisme.
 
-![Plan de métro de la méthode : huit étapes à travers les niveaux de Cameleon, avec les retours de l'évaluation](methode/plan-de-metro.png)
+![Plan de conception : huit étapes à travers les niveaux de Cameleon, avec les retours de l'évaluation, dessinées avec les signes du SNI](methode/plan-de-conception.png)
 
-Source modifiable : [`methode/plan-de-metro.excalidraw`](methode/plan-de-metro.excalidraw).
+Ce **plan de conception** reprend les signes du SNI de MACAO : la méthode s'y lit comme une navigation, et chaque étape ouvre sa planche. Source modifiable : [`methode/plan-de-conception.excalidraw`](methode/plan-de-conception.excalidraw).
+
+Pour présenter la méthode, il existe aussi une version illustrée, le [plan de métro](methode/plan-de-metro.png) ([source](methode/plan-de-metro.excalidraw)). La carte du domaine y porte encore le nom de « carte des concepts ».
 
 ---
 
@@ -105,19 +107,36 @@ Si personne n'a été entendu ni observé, on écrit « activité non observée 
 
 - Partir des documents et des mots relevés dans le DCT
 - Fixer le vocabulaire : les mêmes mots dans les écrans, le code et les échanges
-- Dessiner une **carte des concepts** avec les mots du client, en français et en phrases : « un contrat *engage* une organisation ». Cinq à dix concepts par vue, avec un exemple réel à côté
+- Dessiner la **carte du domaine** : un diagramme de classes UML allégé, avec les mots du client. Chaque lien se lit comme une phrase : « un contrat *engage* une organisation ». Cinq à dix classes par vue, rangées par paquets, avec un exemple réel à côté
 - Écrire les règles de gestion
 
-La carte sert à discuter avec le client. Les formes plus rigoureuses ne viennent que si elles servent :
+La carte sert à discuter avec le client. Attributs, multiplicités et héritage n'y sont pas ; une note dit ce qui est laissé de côté. Par exemple, pour un prêt de matériel entre adhérents :
+
+```mermaid
+classDiagram
+  direction LR
+  namespace Personnes {
+    class Adherent["Adhérent"]
+  }
+  namespace Emprunts {
+    class Reservation["Réservation"]
+    class Materiel["Matériel"]
+  }
+  Adherent --> Reservation : demande
+  Reservation --> Materiel : porte sur
+  Adherent --> Materiel : prête
+```
+
+Les autres formes ne viennent que si elles servent :
 
 | Pour qui | Forme | Quand |
 |---|---|---|
-| Le client | Glossaire et carte des concepts | Toujours |
+| Le client | Glossaire et carte du domaine | Toujours |
 | L'équipe et les agents | Vocabulaire SKOS | S'il est réutilisé par plusieurs outils |
 | Les machines | Ontologie, sur une base existante comme gist | Si des données de plusieurs sources doivent être reliées |
-| Les développeurs | Diagramme de classes UML | À la réalisation |
+| Les développeurs | La même carte, complétée : attributs, multiplicités, opérations | À la réalisation |
 
-**Livrable** : le glossaire et la carte des concepts. **Validé par** : le client et les experts métier.
+**Livrable** : le glossaire et la carte du domaine. **Validé par** : le client et les experts métier.
 
 ### 4. Architecture de l'information
 
@@ -187,7 +206,7 @@ Un nouveau parcours ne se décide pas sur la seule simulation agentique : au moi
 
 Pour un nouveau parcours, on compare des solutions **avant** d'en coder une. Cette mise en concurrence couvre les étapes 4 à 6.
 
-1. **Le même dossier pour tous** : demande reformulée, cahier des charges, DCT, carte des concepts, SAC, exclusions, appétit.
+1. **Le même dossier pour tous** : demande reformulée, cahier des charges, DCT, carte du domaine, SAC, exclusions, appétit.
 2. **Deux esquisses, volontairement différentes** ; une troisième si elles se ressemblent ou si l'enjeu le justifie. On fait varier le parti pris :
    - *le sobre* : le plus petit changement qui suffit ;
    - *l'ergonome* : le parcours le plus simple, quitte à revoir l'écran ;
@@ -229,7 +248,7 @@ Pour une correction technique sans enjeu d'usage, pas d'esquisses en concurrence
 |---|---|---|---|
 | 1. Demande | avant le cadre | Cas d'utilisation en texte, exigences en grandes lignes | Exigences non fonctionnelles chiffrées |
 | 2. Activité | tâches et concepts | SAC et contexte d'usage, DCT de MACAO ; K-MAD si une tâche est complexe | — |
-| 3. Domaine | tâches et concepts | Glossaire, carte des concepts ; SKOS ou ontologie si besoin | — |
+| 3. Domaine | tâches et concepts | Glossaire, carte du domaine (classes UML allégées) ; SKOS ou ontologie si besoin | — |
 | 4. Navigation | interface abstraite | SNI de MACAO | — |
 | 5. Écrans | interface concrète | Croquis, maquettes, prototype | SEP et DEP de MACAO pour le web, SEF et DEF pour les fenêtres |
 | 6. Évaluation | — | Critères de Bastien et Scapin, déroulé des SAC | — |
@@ -237,6 +256,17 @@ Pour une correction technique sans enjeu d'usage, pas d'esquisses en concurrence
 | 8. Suivi | usage réel | Tableau des écarts | Plan d'exploitation |
 
 L'observation de l'étape 2 précède le cadre ; ce qu'on en décrit, le DCT, relève des tâches et concepts. Cameleon n'impose pas de notation à ce niveau.
+
+### Les vues d'ensemble
+
+Un diagramme complet se lit mal, un dessin libre ne se vérifie pas. Le plan de conception et la carte du domaine sont donc des **vues d'ensemble**, avec les mêmes règles :
+
+- Une seule planche, et cinq signes au plus
+- Des signes empruntés à une notation définie, ici le SNI et UML
+- Une légende, qui dit aussi ce que l'on a changé ou ajouté
+- Ce qui n'est pas montré est écrit, avec un renvoi vers le détail
+
+Dans le plan de conception, nos ajouts sont les couleurs, la ligne principale épaisse et les retours en rouge. La décision y est prise par une personne, alors que MACAO prévoit un critère automatique.
 
 ### Les schémas de MACAO
 
