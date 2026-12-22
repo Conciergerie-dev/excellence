@@ -1,13 +1,13 @@
 # ERGONOMIE À LA FRANÇAISE
 ## La méthode de conception du collectif — de la demande à la mise en service
 
-> Statut : version 2, en relecture. Une seule méthode et un seul jeu de notations : UML pour le domaine et la technique, MACAO pour la navigation et les écrans.
+> Statut : version 2, en relecture. Une seule méthode et un seul jeu de notations : MACAO pour l'activité, la navigation et les écrans, UML pour la technique.
 
 ---
 
 ## EN UNE PHRASE
 
-Chaque projet descend du besoin vers l'interface, fait valider le fond avant la forme, puis remonte par l'évaluation. Les diagrammes servent à concevoir et à dialoguer avec le client : **rien n'est généré à partir des modèles**.
+Chaque projet descend du besoin vers l'interface, fait valider le fond avant la forme, puis remonte par l'évaluation. Les diagrammes servent à concevoir et à dialoguer avec le client : **ni le code ni les écrans ne sont générés à partir des modèles**. MACAO et Cameleon ont été pensés pour cette génération ; nous en gardons les niveaux et les schémas, pas l'automatisme.
 
 ![Plan de métro de la méthode : huit étapes à travers les niveaux de Cameleon, avec les retours de l'évaluation](methode/plan-de-metro.png)
 
@@ -18,7 +18,7 @@ Source modifiable : [`methode/plan-de-metro.excalidraw`](methode/plan-de-metro.e
 ## PRINCIPES
 
 - **Partir de la demande, la vérifier dans l'activité.** Le cahier des charges est la référence, l'activité réelle est le test. Ce qui est écrit (tâche prescrite), ce qui est voulu (attendue), ce que l'équipe comprend (comprise) et ce que font les usagers (effective) diffèrent toujours (Leplat).
-- **Séparer le fond de la forme.** Les objets et les tâches ne dépendent d'aucun écran ; seules les maquettes choisissent un rendu. C'est la réification de Cameleon : tâches et concepts → interface abstraite → concrète → finale.
+- **Séparer le fond de la forme.** Les tâches et les concepts ne dépendent d'aucun écran ; seules les maquettes choisissent un rendu. C'est la réification de Cameleon : tâches et concepts → interface abstraite → concrète → finale.
 - **Servir la routine et l'imprévu (Rasmussen).** Des repères immédiats pour les gestes fréquents, une représentation claire du domaine pour les autres cas.
 - **Faire valider le fond avant la forme.** Un visuel montré trop tôt fait débattre des couleurs avant les besoins.
 - **Montrer ce qu'on ne sait pas.** Chaque affirmation renvoie à sa source. Ce qui manque s'écrit « À valider par [entretien, observation, document client…] », jamais comme une exigence plausible.
@@ -46,6 +46,8 @@ Toute demande passe par la première question : **qu'est-ce qui change pour l'ut
 | Un usage existant, un peu | La demande reformulée et une ou deux situations d'action caractéristiques |
 | Un nouveau parcours, un nouvel usage | Les huit étapes, avec des esquisses en concurrence |
 
+On peut aussi **entrer par le niveau que l'on a déjà**, comme le prévoit Cameleon, puis remonter. Devant une application existante, on part des écrans et du code pour retrouver la navigation, puis les tâches et les concepts.
+
 ### Qui fait quoi
 
 | Rôle | Qui | Responsabilité |
@@ -62,8 +64,8 @@ Celui qui évalue les esquisses n'en est pas l'auteur. Un agent prépare et reco
 
 | Niveau | Quand | Contenu |
 |---|---|---|
-| **Cahier des charges fonctionnel (CdCF)** | Tous les projets | La demande reformulée, les cas d'utilisation, les objets du domaine, la navigation et les écrans au niveau conceptuel, les exigences non fonctionnelles **en grandes lignes** |
-| **Spécifications techniques** | Projets lourds seulement | Les exigences non fonctionnelles **détaillées et chiffrées** (hébergement, sécurité, performances), les classes de conception, la navigation et les écrans au niveau logique, l'architecture, le plan de tests, le plan d'exploitation |
+| **Cahier des charges fonctionnel (CdCF)** | Tous les projets | La demande reformulée, les cas d'utilisation, les tâches et les concepts, la navigation, les maquettes, les exigences non fonctionnelles **en grandes lignes** |
+| **Spécifications techniques** | Projets lourds seulement | Les exigences non fonctionnelles **détaillées et chiffrées** (hébergement, sécurité, performances), l'enchaînement et la définition des écrans au niveau logique, les classes de conception, l'architecture, le plan de tests, le plan d'exploitation |
 
 Le CdCF suit l'esprit de la norme **NF EN 16271** (management par la valeur, expression fonctionnelle du besoin), qui a remplacé la NF X50-151. Il s'ouvre à l'étape 1 et se complète jusqu'à l'étape 6.
 
@@ -88,37 +90,51 @@ Le CdCF suit l'esprit de la norme **NF EN 16271** (management par la valeur, exp
 
 - Entretiens et observations : les outils déjà utilisés, les contournements, les aléas
 - Relever les écarts entre la tâche prescrite et l'activité
-- En tirer les **situations d'action caractéristiques (SAC)** : qui, dans quel contexte, pour quoi faire, avec quelles contraintes et quels aléas. Elles servent de fil jusqu'à la livraison
-- Un arbre de tâches K-MAD seulement si l'activité est complexe
+- En tirer les **situations d'action caractéristiques (SAC)** : qui, pour quoi faire, avec quelles contraintes et quels aléas. Elles servent de fil jusqu'à la livraison
+- Donner à chaque SAC son **contexte d'usage** : l'utilisateur, son appareil, son environnement. Au bureau sur grand écran ou dans le train sur un téléphone, la solution n'est pas la même
+- Décrire ce qu'on a observé dans un **diagramme des circuits et des tâches (DCT)** : une colonne par rôle, les tâches dans l'ordre, les documents qui passent de l'un à l'autre
+- Un arbre K-MAD en plus, seulement pour une tâche individuelle complexe
 
 Si personne n'a été entendu ni observé, on écrit « activité non observée » et les SAC, tirées de la demande, restent des hypothèses.
 
-**Livrable** : le compte rendu et les SAC. **Validé par** : les utilisateurs ; à défaut, le client.
+**Livrable** : le compte rendu, le DCT et les SAC. **Validé par** : les utilisateurs ; à défaut, le client.
 
 ### 3. Modèle du domaine
 
-**La question** : de quels objets parle-t-on, et comment sont-ils liés ?
+**La question** : de quoi parle-t-on, et comment les choses sont-elles liées ?
 
-- Lister les objets, leurs relations et leurs attributs ; écrire les règles de gestion
+- Partir des documents et des mots relevés dans le DCT
 - Fixer le vocabulaire : les mêmes mots dans les écrans, le code et les échanges
-- Un vocabulaire SKOS ou une ontologie seulement si le partage des données le demande
+- Dessiner une **carte des concepts** avec les mots du client, en français et en phrases : « un contrat *engage* une organisation ». Cinq à dix concepts par vue, avec un exemple réel à côté
+- Écrire les règles de gestion
 
-**Livrable** : le glossaire et le diagramme de classes du domaine. **Validé par** : le client et les experts métier.
+La carte sert à discuter avec le client. Les formes plus rigoureuses ne viennent que si elles servent :
+
+| Pour qui | Forme | Quand |
+|---|---|---|
+| Le client | Glossaire et carte des concepts | Toujours |
+| L'équipe et les agents | Vocabulaire SKOS | S'il est réutilisé par plusieurs outils |
+| Les machines | Ontologie, sur une base existante comme gist | Si des données de plusieurs sources doivent être reliées |
+| Les développeurs | Diagramme de classes UML | À la réalisation |
+
+**Livrable** : le glossaire et la carte des concepts. **Validé par** : le client et les experts métier.
 
 ### 4. Architecture de l'information
 
 **La question** : quels espaces, quelles fonctions, quels passages entre eux, sans choisir encore d'appareil ni de composant ?
 
-- L'arborescence, et le chemin de l'utilisateur pour chaque SAC
-- Les contenus de chaque espace par priorité, sans mise en page
+- Dessiner le **schéma navigationnel (SNI)** de MACAO avec ses six unités de dialogue : saisie, affichage d'un objet, affichage d'une collection, impression, message, menu
+- Grouper ce qui se consulte ou se manipule ensemble. Pour en décider : « peut-on encore agir sur ce qu'il y a derrière ? » Si non, c'est une autre unité
+- Tracer le chemin de l'utilisateur pour chaque SAC, et noter les droits d'accès
 
-**Livrable** : le schéma de navigation. **Validé par** : le client.
+**Livrable** : le SNI. **Validé par** : le client.
 
 ### 5. Maquettes et prototype
 
 **La question** : quels composants et quelle disposition, pour chaque plateforme ?
 
-- Des écrans schématiques d'abord, puis des maquettes fidèles au design system
+- Des croquis d'abord, puis des maquettes fidèles au design system
+- Concevoir pour un appareil de référence, puis noter seulement ce qui change sur les autres
 - Relier les écrans : chaque lien part de l'élément touché
 
 **Livrable** : un prototype cliquable. **Validé par** : les utilisateurs.
@@ -171,14 +187,14 @@ Un nouveau parcours ne se décide pas sur la seule simulation agentique : au moi
 
 Pour un nouveau parcours, on compare des solutions **avant** d'en coder une. Cette mise en concurrence couvre les étapes 4 à 6.
 
-1. **Le même dossier pour tous** : demande reformulée, cahier des charges, domaine, SAC, exclusions, appétit.
+1. **Le même dossier pour tous** : demande reformulée, cahier des charges, DCT, carte des concepts, SAC, exclusions, appétit.
 2. **Deux esquisses, volontairement différentes** ; une troisième si elles se ressemblent ou si l'enjeu le justifie. On fait varier le parti pris :
    - *le sobre* : le plus petit changement qui suffit ;
    - *l'ergonome* : le parcours le plus simple, quitte à revoir l'écran ;
    - *le système* : ce qui s'intègre le mieux à l'existant et tient dans le temps.
 
    Avec des agents, on peut aussi faire varier le modèle. On note le modèle et le profil de chacun, et l'on ne change qu'un des deux à la fois si l'on veut savoir lequel a compté.
-3. **Chaque esquisse se lit en deux minutes** : l'existant touché, les lieux et les passages, le chemin de chaque SAC, l'approche technique en quelques lignes, ce qui est laissé de côté.
+3. **Chaque esquisse se lit en deux minutes** : un SNI d'une seule planche, limité à ce qui change, avec le chemin de chaque SAC ; l'approche technique en quelques lignes ; ce qui est laissé de côté. Un croquis d'écran s'ajoute si l'enjeu est visuel, car le SNI ne montre pas la disposition.
 4. **Une évaluation à l'aveugle** : l'évaluateur reçoit le dossier et les esquisses, sans leur auteur. Un chemin absent d'une esquisse ne lui est pas accordé.
 5. **Un humain choisit.** L'esquisse retenue peut reprendre les bonnes idées des autres. Une seule équipe la réalise.
 
@@ -209,18 +225,29 @@ Pour une correction technique sans enjeu d'usage, pas d'esquisses en concurrence
 
 ## LES NOTATIONS
 
-| Étape | CdCF (tous les projets) | Spécifications techniques (projets lourds) |
-|---|---|---|
-| 1. Demande | Cas d'utilisation en texte, exigences en grandes lignes | Exigences non fonctionnelles chiffrées |
-| 2. Activité | Grille d'entretien, SAC, K-MAD si l'activité est complexe | — |
-| 3. Domaine | Glossaire, diagramme de classes UML sans méthodes ; SKOS ou ontologie si besoin | Classes de conception UML |
-| 4. Navigation | SNI de MACAO, niveau conceptuel | SNI de MACAO, niveau logique |
-| 5. Écrans | SEF de MACAO, niveau conceptuel, puis maquettes | SEF de MACAO, niveau logique, séquence UML |
-| 6. Évaluation | Critères de Bastien et Scapin, déroulé des SAC | — |
-| 7. Réalisation | Cahier de recette tiré des SAC | Composants et déploiement UML, plan de tests |
-| 8. Suivi | Tableau des écarts | Plan d'exploitation |
+| Étape | Niveau de Cameleon | Tous les projets | Projets lourds, en plus |
+|---|---|---|---|
+| 1. Demande | avant le cadre | Cas d'utilisation en texte, exigences en grandes lignes | Exigences non fonctionnelles chiffrées |
+| 2. Activité | tâches et concepts | SAC et contexte d'usage, DCT de MACAO ; K-MAD si une tâche est complexe | — |
+| 3. Domaine | tâches et concepts | Glossaire, carte des concepts ; SKOS ou ontologie si besoin | — |
+| 4. Navigation | interface abstraite | SNI de MACAO | — |
+| 5. Écrans | interface concrète | Croquis, maquettes, prototype | SEP et DEP de MACAO pour le web, SEF et DEF pour les fenêtres |
+| 6. Évaluation | — | Critères de Bastien et Scapin, déroulé des SAC | — |
+| 7. Réalisation | interface finale | Cahier de recette tiré des SAC | Classes de conception, séquence, composants et déploiement UML, plan de tests |
+| 8. Suivi | usage réel | Tableau des écarts | Plan d'exploitation |
 
-Dans MACAO, le SNI décrit la navigation (les espaces et leurs passages) et le SEF décrit les écrans.
+L'observation de l'étape 2 précède le cadre ; ce qu'on en décrit, le DCT, relève des tâches et concepts. Cameleon n'impose pas de notation à ce niveau.
+
+### Les schémas de MACAO
+
+| Niveau | Schéma | Ce qu'il montre |
+|---|---|---|
+| Organisation | **DCT**, diagramme des circuits et des tâches | Qui fait quoi, dans quel ordre, avec quels documents |
+| Conceptuel | **SNI**, schéma navigationnel des IHM | La navigation, sans choix d'appareil ni de technologie |
+| Logique | **SEP** (pages web), **SEF** (fenêtres), **SEM** (multimodal) | Ce qui s'ouvre, et sur quelle action |
+| Logique | **DEP**, **DEF**, **DEM** | Le contenu et la disposition de chaque écran |
+
+Le SNI n'existe qu'au niveau conceptuel, le SEP et le SEF qu'au niveau logique. Les tâches interactives du DCT donnent les unités de dialogue du SNI.
 
 ---
 
@@ -235,8 +262,8 @@ Dans MACAO, le SNI décrit la navigation (les espaces et leurs passages) et le S
 | **Garfinkel, Theureau** | Ethnométhodologie, cours d'action : partir de ce que font les gens | 2 |
 | **Scapin (K-MAD)** | Décrire une activité complexe en arbre de tâches | 2 |
 | **Rasmussen** | Hiérarchie d'abstraction (buts → fonctions → objets) ; niveaux de comportement SRK (automatismes, règles, connaissances) | 3, 6 |
-| **Cameleon** | Réification : tâches et concepts → interface abstraite → concrète → finale | 3, 4, 5 |
-| **Garrett** | Vocabulaire visuel de l'architecture de l'information | 4 |
+| **Cameleon** (Calvary, Coutaz, Thevenin et al.) | Quatre niveaux, des tâches et concepts à l'interface finale ; contexte d'usage (utilisateur, plateforme, environnement) ; entrée possible à tout niveau | 2 à 7 |
+| **Crampes (MACAO)** | Séparer le « quoi » (SNI) du « comment » (SEP, DEP) ; faire participer l'utilisateur à la conception de l'interface | 2, 4, 5 |
 | **Hoc** | Représentations et cognition en situation | 4 |
 | **Bastien et Scapin** | Critères ergonomiques | 6, 7 |
 | **Falzon** | Ergonomie constructive : l'outil doit faire grandir l'activité | 8 |
@@ -262,3 +289,8 @@ Dans MACAO, le SNI décrit la navigation (les espaces et leurs passages) et le S
 | L'ethnométhodologie | Alain Coulon | PUF, Que sais-je ? n° 2393 | ethnométhodologie |
 | Recherches en ethnométhodologie | Harold Garfinkel | PUF, 2007 (trad.) | ethnométhodologie |
 | L'ethnométhodologie : une sociologie radicale | Michel de Fornel, Albert Ogien, Louis Quéré (dir.) | La Découverte, 2001 | ethnométhodologie |
+
+### Sources des notations
+
+- Nicolas Ferry, *Formalisation des modèles de la méthode MACAO et réalisation d'un outil de génie logiciel pour la création d'interfaces homme-machine*, thèse dirigée par Jean-Bernard Crampes, université Toulouse III, 2008 ([HAL](https://theses.hal.science/tel-00647482v1)).
+- Gaëlle Calvary, Joëlle Coutaz, David Thevenin et al., *The CAMELEON Reference Framework*, projet CAMELEON, livrable D1.1, 2002 (en anglais).
