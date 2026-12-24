@@ -27,9 +27,19 @@ No code, no scaffolding, no file changed in the product until the human has chos
 
 1. **Read before asking.** Documents, code, screens, past attempts. Never ask what you can look up.
 2. **Reformulate** the request without its solution: who, to do what, what goes wrong today. The expected result, what is excluded and the appetite (time they accept to spend) are stated if you know them, asked if you do not. A solution named in the request ("a dashboard") is one candidate, not the need.
-3. **Draw today's activity as a DCT**: one column per role, time from top to bottom, documents crossing between columns. One circuit, few boxes. Mark where it breaks. Write what you do not know in the cell, with a "?". If nobody was observed or interviewed, write "activity not observed" on it. A shared tool is a document that crosses, not a column.
-4. **Ask every question at once**, on or right under the drawing, numbered in the order of the drawing, each with a proposed answer. Those that fit nowhere on it (appetite, past attempts) come last. Seven at most. One asks for a real, recent episode: "the last time you…, where, and what for?"; leave that one without a proposed answer, it would steer the story.
+3. **Draw today's activity as a DCT**: one column per role, time from top to bottom, documents crossing between columns. One circuit, few boxes. Mark where it breaks. Write what you do not know in the cell, with a "?". If nobody was observed or interviewed, write "activity not observed" on it. A shared tool is a document that crosses, not a column. A document is a box on the line between two columns, never a word on an arrow. No decision diamond: that is a flowchart; an alternative is a line of text, or a question.
+4. **Ask every question at once**, as cards under the drawing (see "Question cards"), numbered in the order of the drawing, each with a proposed answer. Those that fit nowhere on it (appetite, past attempts) come last. Seven at most. One asks for a real, recent episode: "the last time you…, where, and what for?"; leave that one without a proposed answer, it would steer the story.
 5. **Stop and wait.** No solution, no mock-up in this meeting. A fact that weakens the requested solution is worth saying, as a finding. If harm is happening now, offer one stopgap that builds nothing.
+
+### Question cards
+
+Copy the layout of `methode/exemple-premier-rendez-vous.png` (source `.excalidraw` next to it), at the plugin root. Look at it before you draw.
+
+- One card per question, in a grid under the drawing. A red number on the card, **the same red number on the spot of the drawing** it is about. Never "(step 4a)" for the person to look up.
+- Two or three ready answers, A, B, C, short enough to pick without thinking. Yours in green, and a line that says so. No sticky notes, no single answer in brackets.
+- The question about a real episode has no options, and says it is the most useful.
+- A last box, "How to answer": a letter in a comment, or "2B 3A" in the conversation; nothing if green suits; correct the drawing if it is wrong.
+- Plain words. The person must be able to answer from what they live, not from the code. If they could only reply "no idea", it is yours to look up, or an assumption to write down.
 
 ## Between the meetings
 
@@ -63,6 +73,7 @@ An agent playing the situations finds missing paths; it does not prove use. A ne
 | "The request is clear, I'll sketch the screen" | You would be drawing their solution. Draw the activity first. |
 | "I'll send a list of questions" | They answer faster, and correct you, on a drawing of their own work. |
 | "One question at a time feels lighter" | It is ten interruptions. Group them, with proposed answers. |
+| "The question is clear, they can write the answer" | They answered "no idea" and "I don't get it". Give two or three answers to pick from. |
 | "They said no list, so they want nothing" | Report the words, check, then conclude. |
 | "Both sketches agree, so it's right" | They share your dossier and its mistakes. Check the decisive claim. |
 | "The evaluator chose, I'll go ahead" | It recommends. A human chooses. |
