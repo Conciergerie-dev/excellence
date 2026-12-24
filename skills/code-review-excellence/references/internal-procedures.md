@@ -95,7 +95,7 @@ At end of urgent project, small polish commits can be grouped. But never commits
 
 **Default**: GitHub Flow
 
-### GitHub Flow (default on all projects)
+### GitHub Flow (default)
 
 - `main` is protected
 - Feature branch -> PR -> review -> merge
@@ -111,10 +111,17 @@ At end of urgent project, small polish commits can be grouped. But never commits
 - Branches per environment: `production`, `staging`
 - Simpler than GitFlow, more structured than GitHub Flow
 
+### Patch series (projects that hand over by mail or by a local tracker)
+
+- The change travels as a series of patches (`git format-patch`), not as a PR
+- The project's own instructions win: where to send it, commit format, who applies it. Never open a PR next to it
+- A new version replaces the previous one as a whole, never a patch on top of a sent series
+- Everything this doctrine asks of a PR applies to a series: self-check, live verification, review before it is applied
+
 ### Common rules (all flows)
 
 - `main` is always deployable
-- Every PR is reviewed by at least 1 peer
+- Every PR or patch series is reviewed by at least 1 peer
 - Branches are deleted after merge
 - Branch name reflects content: `feat/123-oauth`, `fix/timeout-api`, `docs/api-endpoints`
 

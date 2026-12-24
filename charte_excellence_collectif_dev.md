@@ -573,6 +573,7 @@ Nous utilisons **GitHub Flow** par défaut : main branch protégée, feature bra
 | **GitHub Flow** | Par défaut sur tous nos projets | `main` protégée. Feature branch → PR → revue → merge. Pas de develop, pas de release branch. |
 | **GitFlow** | Projets avec releases planifiées (semver, changelog) | `main`, `develop`, `feature/*`, `release/*`, `hotfix/*`. Pour les projets où les releases sont cérémonielles. |
 | **GitLab Flow** | Projets avec environnements multiples | Branches par environnement (`production`, `staging`). Plus simple que GitFlow, plus structuré que GitHub Flow. |
+| **Séries de patchs** | Projets qui livrent par mail ou par un suivi local, sans PR | Le changement part en série (`git format-patch`), relue avant d'être appliquée. Les consignes du projet disent où l'envoyer et qui l'applique. Tout ce que la charte demande d'une PR vaut pour une série. |
 
 **Règles communes à tous les flux** :
 - `main` est toujours déployable

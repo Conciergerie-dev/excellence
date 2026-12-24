@@ -73,7 +73,7 @@ Before requesting a review, the author verifies:
 
 ### Step 4 — Validate git workflow (INTERNAL only)
 
-**Internal code**: Verify GitHub Flow is followed (Procedere 10). See [references/internal-procedures.md](references/internal-procedures.md).
+**Internal code**: Verify the project's flow is followed, GitHub Flow by default (Procedere 10). See [references/internal-procedures.md](references/internal-procedures.md).
 
 **External code**: Skip this step. The client uses their own branching strategy. Respect it.
 
@@ -107,7 +107,7 @@ PR received
       → Logic OK? Tests? Doc? Style? Security? Live-verified (app launched, touched flows exercised)?
         → [EXTERNAL w/ CI gates: build, typecheck, e2e = CI green, not re-run locally]
         → Commits atomic? Format correct? (Proc. 8-9) [INTERNAL only]
-          → Branch follows GitHub Flow? (Proc. 10) [INTERNAL only]
+          → Change follows the project's flow? (Proc. 10) [INTERNAL only]
             → APPROVE or REQUEST CHANGES (within 4h)
               → Production deploy? Run Checklist (16 points)
 ```
@@ -121,7 +121,7 @@ When the review is dispatched to a subagent, keep the **superpowers:requesting-c
 ```
 Review standards (Charte d'Excellence):
 - Context: [INTERNAL or EXTERNAL] code.
-  - INTERNAL: also check Conventional Commits format, atomic commits, GitHub Flow.
+  - INTERNAL: also check Conventional Commits format, atomic commits, the project's flow.
   - EXTERNAL: the client's conventions apply. Flag convention issues as
     suggestions only, never blockers.
 - Comment on the code, never the person.
