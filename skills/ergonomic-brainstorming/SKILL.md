@@ -42,7 +42,7 @@ No code, no scaffolding, no file changed in the product until the human has chos
 
 ## Second meeting: one drawing, one choice
 
-- **The journey as an SNI**: octagons for what the person does and the screen it opens, D for a decision, J for a junction. Same journey in every sketch? Draw it once and say so: the choice is then elsewhere.
+- **The journey as an SNI**: only what the person sees and chooses, never the processing behind it (agents, computation: a comment at most). Signs: parallelogram for an input, rectangle for one object shown, double-sided rectangle for a collection, small box in the corner for a message, long hexagon for a menu, which is the person's choice; D for an **automatic** condition, J where paths meet, octagon for a board label (start, or jump to another board). If the steps of the system are what you drew, it is a flowchart, not an SNI. Same journey in every sketch? Draw it once and say so: the choice is then elsewhere.
 - **The options side by side** under it: what each gives, what it costs. "Do less first, choose later" is a legitimate option.
 - **Your recommendation, and the evaluator's when it differs**, told apart.
 - **One question**: which one? The human chooses. Then report the decision and the reasons in the project's tracker, as tasks with verifiable criteria, and hand over to `planner-excellence`.
