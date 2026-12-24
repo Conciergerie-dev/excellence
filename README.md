@@ -16,6 +16,7 @@ La doctrine du collectif : une charte d'excellence, ses modèles opérationnels,
 | `guide_accueil_charte.md` | Guide de conversation pour présenter la charte à quelqu'un qui rejoint le collectif |
 | `guide_animation_retour.md` | Aide-mémoire pour animer un retour d'expérience à trois |
 | `plan_formation_excellence.md` | Plan de formation vers l'excellence |
+| `methode_conception.md` | La méthode de conception « Ergonomie à la française » : huit étapes de la demande à la mise en service, esquisses en concurrence, travail avec le client et les agents, notations (MACAO et UML), fondamentaux et lectures — plan de conception et plan de métro dans `methode/` |
 
 ### La méthode commerciale (documents racine)
 
@@ -26,13 +27,14 @@ La doctrine du collectif : une charte d'excellence, ses modèles opérationnels,
 
 ### Le plugin Kimi Code (`skills/`, `kimi.plugin.json`)
 
-Sept skills qui enseignent la doctrine aux agents IA :
+Huit skills qui enseignent la doctrine aux agents IA :
 
 | Skill | Usage |
 |---|---|
 | `using-excellence` | Chargé au démarrage de chaque session (`sessionStart`). Établit la doctrine et route vers le bon skill ou document avant toute action |
 | `excellence-principles` | Doctrine générale : posture et jugement pour les situations de mission (incidents, retards, communication client, projets legacy, priorisation, désaccords) |
 | `coder-excellence` | Écriture de code : les onze règles du standard de code (vérification manuelle d'abord, commentaires qui gagnent leur place, gardes, sécurité, i18n, tests, CI) — avec `standard_code.md` comme référence normative |
+| `ergonomic-brainstorming` | Conception avant le code, avec la méthode « Ergonomie à la française » : un premier rendez-vous sur le schéma de l'existant et toutes les questions en une fois, des esquisses en concurrence, un second rendez-vous où un humain choisit — avec `methode_conception.md` comme référence |
 | `planner-excellence` | Phase de conception : vérifier avant de prescrire, réviser en cas de doute, découper, prévoir la vérification manuelle — et prescrire l'intention, jamais la prose |
 | `code-review-excellence` | Revue de code et qualité : procédures de review, checks pre-push, checklist de livraison — avec la nuance code interne (nos conventions) / externe (celles du client) |
 | `review-blind-spots` | Angles morts de revue : les huit questions du mainteneur qu'une chasse aux bugs laisse passer (contrat lu en texte, test qui ne peut pas échouer, travail en double, règle différente d'un endroit à l'autre…) |

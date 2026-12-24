@@ -23,6 +23,7 @@ Then announce "Using [skill/doc] to [purpose]" and follow it.
 
 | Situation | Apply |
 |-----------|-------|
+| Thinking through a product, screen or workflow idea before any code — brainstorming, specification to challenge, new user journey | `ergonomic-brainstorming` (with `methode_conception.md` as the reference) |
 | Writing or editing code, tests, or CI config — with or without a plan | `coder-excellence` for the standards (with `standard_code.md` as the normative reference) |
 | Code review, PR, commits, pre-push, deploy readiness | `code-review-excellence` for the standards — combined with `superpowers:requesting-code-review` for the dispatch process when a reviewer subagent is used |
 | Review by several reviewers — council, full review of a large PR | `review-council-excellence` |
